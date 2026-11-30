@@ -10,31 +10,32 @@ Text and binary streams are parsed chunk by chunk into a flat sequence of **even
 - **Web Streams native** — works anywhere Web Streams are supported (Node.js, browsers, Deno, Bun, edge runtimes, …)
 - **TypeScript-first ESM packages** — ships with full type definitions (also directly `require()`-able via Node.js `require(esm)`)
 - **Modular monorepo** — install only the format packages you need
+- **Unified format-agnostic API** — every format package exports the same flat top-level names (`TextToEventTransformStream` / `BinaryToEventTransformStream`, `EventToObjectTransformStream`, `parseResponse`, etc.); use ESM namespace imports when combining formats
 - **Cross-format bridges** — optional `./json` entry points bridge XML, CSV, TOML, INI, YAML, CBOR, and MessagePack event streams directly to and from SAJ (JSON) event streams, plus `./toml` bridging INI ⇔ TOML
-- **Fetch `Response` helpers** — `parseJSONResponse`, `parseXMLResponse`, `parseCSVResponse`, `parseTOMLResponse`, `parseINIResponse`, `parseYAMLResponse`, `parseSSEResponse`, `parseCBORResponse`, and `parseMsgPackResponse` with automatic `Content-Type` validation and `charset` detection
+- **Fetch `Response` helpers** — `parseResponse` in every format package with automatic `Content-Type` validation and `charset` detection
 
 ## 📦 Packages
 
 | Package | npm | Description |
 |---------|-----|-------------|
 | [`@simple-api-stream/core`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/core) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/core)](https://www.npmjs.com/package/@simple-api-stream/core) | Core event classes (`SAEvent`, `StartDocumentEvent`, `EndDocumentEvent`, `ErrorEvent`, `CommentEvent`), parser interfaces (`SimpleApiParser`), and Fetch `Response` helpers (`responseToTextStream`, `responseToByteStream`, `ResponseStreamError`) |
-| [`@simple-api-stream/json`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/json) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/json)](https://www.npmjs.com/package/@simple-api-stream/json) | Streaming JSON (**SAJ**) parser, object materializer, serializer, imperative builder, and `parseJSONResponse` (including NDJSON / JSONL / RFC 7464 `json-seq` & JSONC) |
-| [`@simple-api-stream/xml`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/xml) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/xml)](https://www.npmjs.com/package/@simple-api-stream/xml) | Streaming XML (**SAX**) parser, AST & DOM converters, serializer, imperative builder, `parseXMLResponse`, and optional SAJ bridge (`@simple-api-stream/xml/json`) |
-| [`@simple-api-stream/csv`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/csv) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/csv)](https://www.npmjs.com/package/@simple-api-stream/csv) | Streaming CSV (**SAC**) parser, row object converters, serializer, imperative builder, `parseCSVResponse`, and optional SAJ bridge (`@simple-api-stream/csv/json`) |
-| [`@simple-api-stream/toml`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/toml) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/toml)](https://www.npmjs.com/package/@simple-api-stream/toml) | Streaming TOML (**SAT**) parser, object converters, serializer, imperative builder, `parseTOMLResponse`, and optional SAJ bridge (`@simple-api-stream/toml/json`) |
-| [`@simple-api-stream/ini`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/ini) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/ini)](https://www.npmjs.com/package/@simple-api-stream/ini) | Streaming INI (**SAI**) parser, object converters, serializer, imperative builder, `parseINIResponse`, and optional SAT/SAJ bridges (`@simple-api-stream/ini/toml`, `@simple-api-stream/ini/json`) |
-| [`@simple-api-stream/yaml`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/yaml) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/yaml)](https://www.npmjs.com/package/@simple-api-stream/yaml) | Streaming YAML 1.2 (**SAY**) parser, object converters (with anchors/aliases & merge keys), serializer, imperative builder, `parseYAMLResponse`, and optional SAJ bridge (`@simple-api-stream/yaml/json`) |
-| [`@simple-api-stream/sse`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/sse) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/sse)](https://www.npmjs.com/package/@simple-api-stream/sse) | Streaming Server-Sent Events (`text/event-stream`) parser, serializer, and `parseSSEResponse` |
-| [`@simple-api-stream/cbor`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/cbor) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/cbor)](https://www.npmjs.com/package/@simple-api-stream/cbor) | Streaming CBOR / CBOR-seq (**SACB**, RFC 8949 / RFC 8742) binary parser, object converters (with Date/BigInt & custom tags, `Map` support), serializer, imperative builder, `parseCBORResponse`, and optional SAJ bridge (`@simple-api-stream/cbor/json`) |
-| [`@simple-api-stream/msgpack`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/msgpack) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/msgpack)](https://www.npmjs.com/package/@simple-api-stream/msgpack) | Streaming MessagePack (**SAMP**) binary parser, object converters (with Timestamp & custom extensions, `Map` support), serializer, imperative builder, `parseMsgPackResponse`, and optional SAJ bridge (`@simple-api-stream/msgpack/json`) |
+| [`@simple-api-stream/json`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/json) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/json)](https://www.npmjs.com/package/@simple-api-stream/json) | Streaming JSON (**SAJ**) parser, object materializer, serializer, imperative builder, and `parseResponse` (including NDJSON / JSONL / RFC 7464 `json-seq` & JSONC) |
+| [`@simple-api-stream/xml`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/xml) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/xml)](https://www.npmjs.com/package/@simple-api-stream/xml) | Streaming XML (**SAX**) parser, AST & DOM converters, serializer, imperative builder, `parseResponse`, and optional SAJ bridge (`@simple-api-stream/xml/json`) |
+| [`@simple-api-stream/csv`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/csv) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/csv)](https://www.npmjs.com/package/@simple-api-stream/csv) | Streaming CSV (**SAC**) parser, row object converters, serializer, imperative builder, `parseResponse`, and optional SAJ bridge (`@simple-api-stream/csv/json`) |
+| [`@simple-api-stream/toml`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/toml) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/toml)](https://www.npmjs.com/package/@simple-api-stream/toml) | Streaming TOML (**SAT**) parser, object converters, serializer, imperative builder, `parseResponse`, and optional SAJ bridge (`@simple-api-stream/toml/json`) |
+| [`@simple-api-stream/ini`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/ini) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/ini)](https://www.npmjs.com/package/@simple-api-stream/ini) | Streaming INI (**SAI**) parser, object converters, serializer, imperative builder, `parseResponse`, and optional SAT/SAJ bridges (`@simple-api-stream/ini/toml`, `@simple-api-stream/ini/json`) |
+| [`@simple-api-stream/yaml`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/yaml) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/yaml)](https://www.npmjs.com/package/@simple-api-stream/yaml) | Streaming YAML 1.2 (**SAY**) parser, object converters (with anchors/aliases & merge keys), serializer, imperative builder, `parseResponse`, and optional SAJ bridge (`@simple-api-stream/yaml/json`) |
+| [`@simple-api-stream/sse`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/sse) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/sse)](https://www.npmjs.com/package/@simple-api-stream/sse) | Streaming Server-Sent Events (`text/event-stream`) parser, serializer, and `parseResponse` |
+| [`@simple-api-stream/cbor`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/cbor) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/cbor)](https://www.npmjs.com/package/@simple-api-stream/cbor) | Streaming CBOR / CBOR-seq (**SACB**, RFC 8949 / RFC 8742) binary parser, object converters (with Date/BigInt & custom tags, `Map` support), serializer, imperative builder, `parseResponse`, and optional SAJ bridge (`@simple-api-stream/cbor/json`) |
+| [`@simple-api-stream/msgpack`](https://github.com/simple-api-stream/simple-api-stream/tree/main/packages/msgpack) | [![npm](https://img.shields.io/npm/v/@simple-api-stream/msgpack)](https://www.npmjs.com/package/@simple-api-stream/msgpack) | Streaming MessagePack (**SAMP**) binary parser, object converters (with Timestamp & custom extensions, `Map` support), serializer, imperative builder, `parseResponse`, and optional SAJ bridge (`@simple-api-stream/msgpack/json`) |
 
 ## ⚡ Quick Example
 
 ```ts
-import { parseJSONResponse } from "@simple-api-stream/json";
+import { parseResponse } from "@simple-api-stream/json";
 
 const response = await fetch("https://example.com/data.ndjson");
-for await (const item of parseJSONResponse(response)) {
+for await (const item of parseResponse(response)) {
   console.log(item);
 }
 ```
@@ -43,15 +44,15 @@ Or compose the underlying Web Streams directly:
 
 ```ts
 import {
-  JSONTextToSAJTransformStream,
-  SAJToObjectTransformStream,
+  TextToEventTransformStream,
+  EventToObjectTransformStream,
 } from "@simple-api-stream/json";
 
 const response = await fetch("https://example.com/data.json");
 const objects = response.body!
   .pipeThrough(new TextDecoderStream())
-  .pipeThrough(new JSONTextToSAJTransformStream())
-  .pipeThrough(new SAJToObjectTransformStream());
+  .pipeThrough(new TextToEventTransformStream())
+  .pipeThrough(new EventToObjectTransformStream());
 
 for await (const obj of objects) {
   console.log(obj);
